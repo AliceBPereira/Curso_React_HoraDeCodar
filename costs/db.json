@@ -1,0 +1,78 @@
+{
+  "projects": [
+    {
+      "name": "Link de Pagamento",
+      "budget": "123655445",
+      "category": {
+        "id": "1",
+        "name": "Infra"
+      },
+      "cost": 3656776,
+      "services": [
+        {
+          "name": "teste",
+          "cost": "3456777",
+          "id": "75df96a6-1bf1-4b2f-91a4-680d484a2133"
+        },
+        {
+          "name": "teste252",
+          "cost": "199999",
+          "id": "e07e4e7e-9c00-42e3-a3b8-4144838613ab"
+        }
+      ],
+      "id": "HX69Edv529Q"
+    },
+    {
+      "name": "projetinho2.0",
+      "budget": "7776656",
+      "category": {
+        "id": "1",
+        "name": "Infra"
+      },
+      "cost": 0,
+      "services": [],
+      "id": "KexX3f27XII"
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
+      "name": "Infra"
+    },
+    {
+      "id": "2",
+      "name": "Desenvolvimento"
+    },
+    {
+      "id": "3",
+      "name": "Design"
+    },
+    {
+      "id": "4",
+      "name": "Planejamento"
+    },
+    {
+      "category": {
+        "id": "1",
+        "name": "Infra"
+      },
+      "name": "teste",
+      "budget": "2425156",
+      "cost": 0,
+      "services": [],
+      "id": "IyrjE4Gfjo8"
+    },
+    {
+      "category": {
+        "id": "1",
+        "name": "Infra"
+      },
+      "name": "teste",
+      "budget": "2425156",
+      "cost": 0,
+      "services": [],
+      "id": "k6cqz8Ubh3Q"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
