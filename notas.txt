@@ -1,0 +1,114 @@
+Versão do Node 6.14.10
+
+React: Biblioteca para interface
+Utilisado para cinstruir SPAs (Single page application)
+baseado em componenetes
+Jsx para html
+Virtual Dom para alterar o Dom
+podemos adicionar em um projeto ou criar um projeto com ele
+
+Instalar React
+    - Create React App;
+    - Node e npm
+    - otimiza o app para produção
+    - npm start
+
+npx create-react-app my-app
+
+Entendendo Jsx
+
+igual HTML dentro do javascript
+primcipal forma de escrever html com o react
+podemos importar variaveis inserindo entre {}
+executar funções
+valores em atributos de tags
+
+- Criando componenetes
+
+permite dividir a apklicação em partes 
+componentes renderizam jsx
+criar arquivos de componentes
+importar os componentes
+
+- Trabalhando com props
+
+as props são valores passados para os componentes
+podemos deixalos dinâmicos 
+valor é passado como um atributo na chamada do componentre
+as props são somente de leitura
+
+- Adicionando CSS
+
+o css pode ser adicionad de forma global na aplicação 
+estilizar em nivel de componente
+css modelues para componentes: componente.module.css
+chamar esse css no componente
+
+- Fragmentos
+
+O React Fragments permite a criação de um elemento sem elemento pai, sem div
+descomplicar os nos do Dom
+<> </>
+
+
+- Avan;ando em props
+definir tipos de props
+proptypes
+definir um valor padrao
+
+-Eventos
+
+mesmos eventos do Dom
+eventos para responder a um click
+o evento e atrelado a uma tag
+geralmente um metodo e atribuido ao evento
+deve ser criado no componente
+
+-useState na pratica
+
+um hook do react
+manusear o estado do componente
+funciona muito bem com eventos
+atrelar a um evento amudanca de state
+
+-Metodos por props
+
+metodos tambem podem ser passados por props
+um componente filho pode ativar o metodo do seu ancestral
+acessar metodo por meio de um evento
+prop que veio de um componente pai
+
+- Renderização por condição
+
+podemos atrelar a exibição de algum elemento a um if
+renderização condicional
+envolvemos as tags em chaves {}
+chaves executam javascript
+usar state para criar condições
+
+-Renderização de listas 
+uso do array
+função map, para percorrer cada iten
+é possivel unir operadores condicionais com a renderização de listas
+
+-State Lift
+
+State Lift técnica para compartilhar state
+dependerem de varios estados
+elevar o nivel do mesmo a um componente pai
+centralizamos no pai e definimos quem usa e quem define
+
+-React Router
+
+pacote de mudança de url
+acessar outras view
+trocando apenas uma parte do layout da aplicação
+npm i react-router-dom
+
+-react icons
+
+recat icons 
+adicionar atraves do npm
+
+grande quantidade de icones
+parece componente
