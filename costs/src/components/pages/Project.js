@@ -2,7 +2,7 @@ import { parse, v4 as uuidv4 } from "uuid";
 
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-
+import SubmitButton from "../form/SubmitButton";
 import styles from "./Project.module.css";
 
 import Loading from "../layouts/Loading";
@@ -11,6 +11,9 @@ import ProjectForm from "../project/ProjectForm";
 import Message from "../layouts/Message";
 import ServiceForm from "../service/ServiceForm";
 import ServiceCard from "../service/ServiceCard";
+import { FaPlus, FaPencilAlt, FaTimes } from "react-icons/fa";
+
+
 
 function Project() {
   const { id } = useParams();
@@ -127,6 +130,21 @@ function Project() {
       });
   }
 
+  const renderBtnContent = (text) => {
+    let icon = null;
+
+    if (text.toLowerCase().includes("editar")) icon = <FaPencilAlt />;
+    else if (text.toLowerCase().includes("adicionar")) icon = <FaPlus />;
+    else if (text.toLowerCase().includes("fechar")) icon = <FaTimes />;
+
+    return (
+      <>
+        <span className={styles.btn_icon}>{icon}</span>
+        <span className={styles.btn_text}>{text}</span>
+      </>
+    );
+  };
+
   return (
     <>
       {project.name ? (
@@ -134,9 +152,11 @@ function Project() {
           <Container customClass="column">
             {message && <Message type={type} msg={message} />}
             <div className={styles.details_container}>
-              <h1>Projeto: {project.name}</h1>
+              <h1>{project.name}</h1>
               <button className={styles.btn} onClick={toggleProjectForm}>
-                {!showProjectForm ? "Editar projeto" : "Fechar"}
+                {renderBtnContent(
+                  !showProjectForm ? "Editar projeto" : "Fechar",
+                )}
               </button>
               {!showProjectForm ? (
                 <div className={styles.form}>
@@ -161,9 +181,11 @@ function Project() {
               )}
             </div>
             <div className={styles.service_form_container}>
-              <h2>Adicione um serviço:</h2>
+              <h2> Adicione um serviço:</h2>
               <button className={styles.btn} onClick={toggleServiceForm}>
-                {!showServiceForm ? "Adicionar Serviço" : "Fechar"}
+                {renderBtnContent(
+                  !showServiceForm ? "Adicionar Serviço" : "Fechar",
+                )}         
               </button>
               <div className={styles.form}>
                 {showServiceForm && (

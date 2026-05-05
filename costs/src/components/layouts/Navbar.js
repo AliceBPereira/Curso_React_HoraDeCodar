@@ -1,31 +1,49 @@
+import { useState } from "react"; 
 import { Link } from "react-router-dom";
 import Container from "./Container";
 import styles from "./Navbar.module.css";
 import logo from "../../img/costs_logo.png";
+import {FaTimes, FaBars } from "react-icons/fa";
+
 
 function Navbar() {
+  
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
+  };
+
   return (
-    <div className={styles.navbar}>
-      <Container>
-        <Link>
-          <img src={logo} alt="costs"></img>
+    <nav className={styles.navbar}>
+      <Container customClass="navbar_container"> 
+        <Link to="/">
+          <img src={logo} alt="costs" className={styles.logo} />
         </Link>
-        <ul class={styles.list}>
-          <li className={styles.item}>
-            <Link to="/">Home</Link>
+
+        <div className={styles.hamburger} onClick={toggleMenu}>
+          <FaBars />
+        </div>
+      
+        <ul className={`${styles.list} ${menuOpen ? styles.open : ""}`}>
+          <li className={styles.close_menu} onClick={toggleMenu}>
+            <FaTimes />
           </li>
           <li className={styles.item}>
-            <Link to="/projects">Projetos</Link>
+            <Link to="/" onClick={toggleMenu}>Home</Link>
           </li>
           <li className={styles.item}>
-            <Link to="/copany">Empresa</Link>
+            <Link to="/projects" onClick={toggleMenu}>Projetos</Link>
           </li>
           <li className={styles.item}>
-            <Link to="/contact">Contact</Link>
+            <Link to="/company" onClick={toggleMenu}>Empresa</Link>
+          </li>
+          <li className={styles.item}>
+            <Link to="/contact" onClick={toggleMenu}>Contato</Link>
           </li>
         </ul>
       </Container>
-    </div>
+    </nav>
   );
 }
 

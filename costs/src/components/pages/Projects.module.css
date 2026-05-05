@@ -1,9 +1,24 @@
 .project_container {
   padding: 2em;
+  min-width: 70vh;
 }
 
 .title_container {
   display: flex;
   justify-content: space-between;
   margin-bottom: 2em;
+  padding: 0 16px;
+}
+
+@media (max-width: 700px) {
+  .project_container {
+    min-width: 100%;
+    padding: 1em;
+  }
+
+  .title_container {
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1em;
+  }
 }

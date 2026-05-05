@@ -3,32 +3,34 @@ import ProjectForm from "../project/ProjectForm";
 import { useHistory } from "react-router-dom";
 
 function NewProject() {
-  const history = useHistory()
+  const history = useHistory();
 
-  function createPost(project){
+  function createPost(project) {
     // initialize cost and services
 
-    project.cost = 0
-    project.services = []
+    project.cost = 0;
+    project.services = [];
 
     fetch("http://localhost:5000/projects", {
-      method:"POST",
+      method: "POST",
       headers: {
-        'Content-type':'application/json'
+        "Content-type": "application/json",
       },
       body: JSON.stringify(project),
     })
-    .then((resp) => resp.json())
-    .then((data) => {
-      console.log(data)
-      history.push('/projects', {message:'Projeto criado com sucesso'})
-    })
-    .catch((err) => console.log(err))
+      .then((resp) => resp.json())
+      .then((data) => {
+        console.log(data);
+        history.push("/projects", { message: "Projeto criado com sucesso" });
+      })
+      .catch((err) => console.log(err));
   }
-  
+
   return (
     <div className={styles.newproject_container}>
-      <h1>Criar Projeto</h1>
+      <div className={styles.title_container}>
+        <h1>Criar Projeto</h1>
+      </div>
       <p>Crie seu projeto para depois adicionar os serviços</p>
       <ProjectForm handleSubmit={createPost} btnText="Criar Projeto" />
     </div>

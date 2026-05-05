@@ -1,13 +1,19 @@
+
 .container {
-  width: 1200px;  
+  max-width: 1200px;
+  width: 100%;
   display: flex;
   justify-content: space-between;
   margin: 0 auto;
   flex-wrap: wrap;
+  padding: 0 16px;
 }
 
+
 .start {
+  display: flex;
   justify-content: flex-start;
+  gap: 0.5em;
 }
 
 .column {
@@ -16,5 +22,18 @@
 }
 
 .min-height {
-  min-height: 75%;
+  min-height: 70vh;
+  justify-content: center;
+}
+
+
+@media (max-width: 700px) {
+  .container {
+    flex-direction: row;
+  }
+  .start {
+  display: flex;
+  justify-content: center;
+  gap: 0.5em;
+}
 }

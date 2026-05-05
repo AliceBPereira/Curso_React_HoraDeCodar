@@ -1,8 +1,17 @@
 .navbar {
+  background-color: #222;
+  padding: 1em 0;
+  border-bottom: 1px solid #333;
+}
+
+.navbar_container {
   display: flex;
   justify-content: space-between;
-  background-color: #222;
-  padding: 1em;
+  align-items: center;
+}
+
+.logo {
+  height: 40px;
 }
 
 .list {
@@ -12,15 +21,76 @@
 }
 
 .item {
-  margin-right: 1em;
+  margin-left: 1.5em;
 }
 
 .item a {
   color: #fff;
   text-decoration: none;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.5em; 
 }
 
 .item a:hover {
   color: #ffbb33;
-  text-decoration: none;
+}
+
+.close_menu, 
+.hamburger {
+  display: none;
+  color: #fff;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+
+    .navbar_container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+    
+  .hamburger {
+    display: block; 
+  }
+
+  .list {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    flex-direction: column;
+    background-color: #111; 
+    width: 280px;
+    height: 100vh;
+    padding: 2em;
+    transition: 0.4s ease;
+    z-index: 1000;
+    align-items: flex-start; 
+  }
+
+  .list.open {
+    right: 0;
+  }
+
+  .close_menu {
+    display: block;
+    align-self: flex-end;
+    margin-bottom: 2em;
+  }
+
+  .item {
+    margin: 1em 0;
+    width: 100%;
+  }
+
+  .item a {
+    font-size: 1.2rem;
+    padding: 0.5em 0;
+    border-bottom: 1px solid #333;
+    width: 100%;
+  }
+
 }

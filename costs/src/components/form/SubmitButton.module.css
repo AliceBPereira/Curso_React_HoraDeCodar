@@ -1,13 +1,38 @@
 .btn {
   background-color: #222;
   color: #fff;
-  padding: 0.7em 1.2em;
+  padding: 0.5em 1em;
   text-decoration: none;
   transition: 0.5s;
-  cursor: pointer;
-  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em; 
+  border-radius: 4px;
 }
 
 .btn:hover {
   color: #ffbb33;
+}
+
+.btn_icon {
+  display: none; 
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; 
+  }
+
+  .btn_text {
+    display: none; 
+  }
+
+  .btn_icon {
+    display: flex; 
+    font-size: 1.2rem;
+  }
 }

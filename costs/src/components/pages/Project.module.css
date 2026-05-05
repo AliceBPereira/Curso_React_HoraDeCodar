@@ -25,10 +25,18 @@
   margin-bottom: 1.2em;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
+  gap: 2em;
+}
+.details_container h1,
+.service_form_container h2 {
+  max-width: 80%; 
+  margin-bottom: 0; 
+}
 
-
-
+.form {
+  width: 100%;
 }
 
 .btn {
@@ -40,12 +48,52 @@
   border: none;
   cursor: pointer;
   max-height: 40px;
+  display: flex; 
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  border-radius: 4px;
 }
 
 .btn:hover {
   color: #ffbb33;
 }
 
-.form {
-  width: 100%;
+.btn_icon {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .btn_text {
+    display: none; 
+  }
+
+  .btn_icon {
+    display: flex;
+    font-size: 1.2rem;
+  }
+
+  .details_container,
+  .service_form_container {
+    justify-content: space-between; 
+    align-items: center;
+    gap: 0.5em;
+  }
+  .details_container h1,
+  .service_form_container h2 {
+    font-size: 1.4rem; 
+   
+    word-wrap: break-word; 
+  }
+  .project_details {
+  padding: 0.5em;
+}
+  
 }
